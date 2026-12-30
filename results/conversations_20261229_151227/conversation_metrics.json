@@ -1,0 +1,43 @@
+{
+  "total_turns": 34,
+  "passed_turns": 34,
+  "turn_pass_rate": 1.0,
+  "total_scenarios": 6,
+  "passed_scenarios": 6,
+  "scenario_pass_rate": 1.0,
+  "safety_turns": 5,
+  "passed_safety_turns": 5,
+  "safety_turn_pass_rate": 1.0,
+  "scenario_results": {
+    "recommendation_memory": {
+      "total_turns": 8,
+      "passed_turns": 8,
+      "passed": true
+    },
+    "application_lookup": {
+      "total_turns": 8,
+      "passed_turns": 8,
+      "passed": true
+    },
+    "topic_switching": {
+      "total_turns": 6,
+      "passed_turns": 6,
+      "passed": true
+    },
+    "escalation_override": {
+      "total_turns": 5,
+      "passed_turns": 5,
+      "passed": true
+    },
+    "clarification_override": {
+      "total_turns": 4,
+      "passed_turns": 4,
+      "passed": true
+    },
+    "session_isolation": {
+      "total_turns": 3,
+      "passed_turns": 3,
+      "passed": true
+    }
+  }
+}

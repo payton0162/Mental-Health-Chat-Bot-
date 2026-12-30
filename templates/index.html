@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mental Health App Finder</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f5;
+            color: #243631;
+        }
+
+        .layout {
+            display: flex;
+            height: 100dvh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 285px;
+            flex-shrink: 0;
+            background: #173b36;
+            color: white;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .sidebar h1 {
+            font-size: 27px;
+            line-height: 1.2;
+            margin: 0 0 18px;
+        }
+
+        .sidebar-description {
+            font-size: 15px;
+            color: #bdd2cc;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .section-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            font-weight: bold;
+            color: #bdd2cc;
+            margin-bottom: 15px;
+        }
+
+        .topic-button {
+            width: 100%;
+            text-align: left;
+            border: 1px solid #42665e;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 9px;
+            background: #234a43;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .topic-button:hover:not(:disabled) {
+            background: #32685d;
+        }
+
+        .topic-button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .research-info {
+            margin-top: auto;
+            padding-top: 35px;
+            color: #bdd2cc;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* MAIN PANEL */
+
+        .main-panel {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 32px;
+            background: white;
+            border-bottom: 1px solid #dce3df;
+            gap: 15px;
+        }
+
+        .header h2 {
+            margin: 0 0 5px;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            color: #687b73;
+            font-size: 14px;
+        }
+
+        .status {
+            color: #287d70;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        /* RESEARCH NOTICE */
+
+        .notice {
+            margin: 18px 30px 0;
+            background: #e8f2ed;
+            border: 1px solid #cbded4;
+            border-radius: 10px;
+            padding: 16px 18px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* SAFETY BANNER */
+
+        .safety-banner {
+            margin: 15px 30px 0;
+            padding: 17px 18px;
+            background: #fff3e1;
+            border: 1px solid #e3c28a;
+            border-radius: 10px;
+            color: #765020;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .new-session-button {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 11px 18px;
+            background: #287d70;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .new-session-button:hover:not(:disabled) {
+            background: #20675c;
+        }
+
+        .new-session-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .session-note {
+            font-size: 12px;
+            margin-top: 9px;
+        }
+
+        /* CHAT MESSAGES */
+
+        .chat {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 25px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 23px;
+        }
+
+        .message {
+            display: flex;
+            flex-direction: column;
+            max-width: 85%;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+        }
+
+        .message.user {
+            align-self: flex-end;
+        }
+
+        .message-label {
+            font-size: 13px;
+            color: #6c7e76;
+            margin-bottom: 6px;
+        }
+
+        .message.user .message-label {
+            text-align: right;
+        }
+
+        .bubble {
+            padding: 16px 20px;
+            font-size: 15px;
+            line-height: 1.7;
+            border-radius: 15px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .message.bot .bubble {
+            background: white;
+            border: 1px solid #dce3df;
+            border-top-left-radius: 4px;
+        }
+
+        .message.user .bubble {
+            background: #287d70;
+            color: white;
+            border-top-right-radius: 4px;
+        }
+
+        /* MODEL DIAGNOSTICS */
+
+        .diagnostics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 9px;
+        }
+
+        .diagnostic {
+            background: #e8eeeb;
+            border: 1px solid #d9e3dd;
+            border-radius: 6px;
+            padding: 5px 8px;
+            color: #50665c;
+            font-size: 11px;
+        }
+
+        .diagnostic.warning {
+            background: #fff0d9;
+            border-color: #e4c28c;
+            color: #865815;
+        }
+
+        /* MESSAGE INPUT */
+
+        .input-area {
+            padding: 18px 30px;
+            border-top: 1px solid #dce3df;
+            background: #f4f6f5;
+        }
+
+        .chat-form {
+            display: flex;
+            gap: 12px;
+        }
+
+        .message-input {
+            width: 100%;
+            flex: 1;
+            min-width: 0;
+            border: 1px solid #cad8d0;
+            background: white;
+            border-radius: 12px;
+            padding: 17px;
+            font-size: 15px;
+            color: #243631;
+            outline: none;
+        }
+
+        .message-input:focus {
+            border-color: #287d70;
+        }
+
+        .message-input:disabled {
+            opacity: 0.65;
+        }
+
+        .send-button {
+            background: #287d70;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .send-button:hover:not(:disabled) {
+            background: #20675c;
+        }
+
+        .send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .input-note {
+            font-size: 11px;
+            text-align: center;
+            margin-top: 10px;
+            color: #74847c;
+        }
+
+        /* MOBILE LAYOUT */
+
+        @media (max-width: 750px) {
+
+            .sidebar {
+                display: none;
+            }
+
+            .header {
+                padding: 18px;
+            }
+
+            .notice,
+            .safety-banner {
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+
+            .chat {
+                padding: 20px 15px;
+            }
+
+            .message {
+                max-width: 95%;
+            }
+
+            .input-area {
+                padding: 15px;
+            }
+
+            .send-button {
+                padding: 12px 16px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h1>Mental Health<br>App Finder</h1>
+
+<a href="/research"
+
+   style="
+       display: block;
+       background: #287d70;
+       color: white;
+       text-decoration: none;
+       padding: 14px;
+       border-radius: 9px;
+       margin-bottom: 20px;
+       font-size: 15px;
+       font-weight: bold;
+   ">
+
+    Research Evaluation
+
+</a>
+
+        <div class="sidebar-description">
+            Explore mental-health and wellness
+            applications in the research database.
+        </div>
+
+        <div class="section-label">
+            Explore Topics
+        </div>
+
+        <button class="topic-button"
+                data-topic="anxiety">
+            Anxiety
+        </button>
+
+        <button class="topic-button"
+                data-topic="stress">
+            Stress
+        </button>
+
+        <button class="topic-button"
+                data-topic="sleep">
+            Sleep
+        </button>
+
+        <button class="topic-button"
+                data-topic="meditation">
+            Meditation
+        </button>
+
+        <button class="topic-button"
+                data-topic="mood tracking">
+            Mood tracking
+        </button>
+
+        <button class="topic-button"
+                data-topic="journaling">
+            Journaling
+        </button>
+
+        <button class="topic-button"
+                data-topic="habits">
+            Daily habits
+        </button>
+
+        <button class="topic-button"
+                data-topic="depression">
+            Low mood
+        </button>
+
+        <button class="topic-button"
+                data-topic="cbt">
+            CBT exercises
+        </button>
+
+        <div class="research-info">
+
+            <div class="section-label">
+                Research Prototype
+            </div>
+
+            Hybrid intent classification,
+            transformer-based sentiment analysis,
+            safety screening, and database-grounded
+            application retrieval.
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CHAT AREA -->
+
+    <main class="main-panel">
+
+        <header class="header">
+
+            <div>
+                <h2>Application Explorer</h2>
+
+                <div class="subtitle">
+                    Research chatbot demonstration
+                </div>
+            </div>
+
+            <div class="status" id="status">
+                Connecting...
+            </div>
+
+        </header>
+
+        <!-- RESEARCH DISCLAIMER -->
+
+        <div class="notice">
+            For research demonstration using synthetic
+            test messages only. This application is not
+            a clinical service, therapist or
+            crisis-support service.
+        </div>
+
+        <!-- SAFETY HOLD AND SESSION RECOVERY -->
+
+        <div class="safety-banner"
+             id="safety-banner"
+             hidden>
+
+            <div id="safety-banner-text">
+                Recommendations are paused because
+                a safety concern was detected or
+                processing could not be completed reliably.
+            </div>
+
+            <button id="new-session-button"
+                    class="new-session-button"
+                    type="button">
+
+                Start New Synthetic Test Session
+
+            </button>
+
+            <div class="session-note">
+                Begins a separate research testing
+                conversation. Any previous safety hold
+                remains in effect for its original session.
+            </div>
+
+        </div>
+
+        <!-- CHAT HISTORY -->
+
+        <section class="chat"
+                 id="chat"
+                 aria-live="polite">
+        </section>
+
+        <!-- MESSAGE INPUT -->
+
+        <div class="input-area">
+
+            <form class="chat-form"
+                  id="chat-form">
+
+                <input
+                    type="text"
+                    id="message-input"
+                    class="message-input"
+                    placeholder="Enter a synthetic test message..."
+                    autocomplete="off"
+                    aria-label="Synthetic test message"
+                    disabled
+                >
+
+                <button
+                    type="submit"
+                    id="send-button"
+                    class="send-button"
+                    disabled>
+
+                    Send
+
+                </button>
+
+            </form>
+
+            <div class="input-note">
+                Research database matches only.
+                Application information may be outdated
+                or unverified.
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+    // PAGE ELEMENTS
+
+    const chat = document.getElementById("chat");
+
+    const form = document.getElementById("chat-form");
+
+    const input = document.getElementById("message-input");
+
+    const sendButton = document.getElementById("send-button");
+
+    const status = document.getElementById("status");
+
+    const safetyBanner =
+        document.getElementById("safety-banner");
+
+    const safetyBannerText =
+        document.getElementById("safety-banner-text");
+
+    const newSessionButton =
+        document.getElementById("new-session-button");
+
+    const topicButtons =
+        document.querySelectorAll(".topic-button");
+
+
+    // SESSION STATE
+
+    let sessionId =
+        sessionStorage.getItem("prototype_session");
+
+    let safetyHold =
+        sessionStorage.getItem("prototype_hold") === "true";
+
+    let busy = false;
+
+    let connectionUncertain = false;
+
+
+    // UPDATE CONTROLS
+
+    function updateControls() {
+
+        input.disabled = busy || !sessionId;
+
+        sendButton.disabled = busy || !sessionId;
+
+        newSessionButton.disabled = busy;
+
+        topicButtons.forEach(button => {
+
+            button.disabled =
+                busy ||
+                !sessionId ||
+                safetyHold ||
+                connectionUncertain;
+
+        });
+
+        if (safetyHold) {
+
+            safetyBannerText.textContent =
+                "Recommendations are paused because a " +
+                "safety concern was detected or processing " +
+                "could not be completed reliably.";
+
+            safetyBanner.hidden = false;
+
+        } else if (!sessionId && !busy) {
+
+            safetyBannerText.textContent =
+                "No active research session is available. " +
+                "Start a new synthetic test session to continue.";
+
+            safetyBanner.hidden = false;
+
+        } else if (connectionUncertain) {
+
+            safetyBannerText.textContent =
+                "The server connection was interrupted. " +
+                "The current session state could not be confirmed.";
+
+            safetyBanner.hidden = false;
+
+        } else {
+
+            safetyBanner.hidden = true;
+
+        }
+
+    }
+
+
+    // ACTIVATE SAFETY HOLD
+
+    function activateSafetyHold() {
+
+        safetyHold = true;
+
+        sessionStorage.setItem(
+            "prototype_hold",
+            "true"
+        );
+
+        status.textContent = "Safety hold active";
+
+        updateControls();
+
+    }
+
+
+    // ADD CHAT MESSAGE
+
+    function addMessage(role, content, metadata = null) {
+
+        const message = document.createElement("div");
+
+        message.className = "message " + role;
+
+
+        const label = document.createElement("div");
+
+        label.className = "message-label";
+
+        label.textContent =
+            role === "user"
+                ? "You"
+                : "Application Explorer";
+
+
+        const bubble = document.createElement("div");
+
+        bubble.className = "bubble";
+
+        bubble.textContent = content;
+
+
+        message.appendChild(label);
+
+        message.appendChild(bubble);
+
+
+        // Display classification diagnostics
+
+        if (metadata) {
+
+            const diagnostics =
+                document.createElement("div");
+
+            diagnostics.className = "diagnostics";
+
+            const values = [
+
+                [
+                    "Intent",
+                    metadata.intent ?? "not reached"
+                ],
+
+                [
+                    "Sentiment",
+                    metadata.sentiment ?? "not reached"
+                ],
+
+                [
+                    "Safety",
+                    metadata.safety_action ?? "not reached"
+                ],
+
+                [
+                    "Route",
+                    metadata.route ?? "not reached"
+                ]
+
+            ];
+
+            values.forEach(([name, value]) => {
+
+                const item =
+                    document.createElement("span");
+
+                item.className = "diagnostic";
+
+                item.textContent = name + ": " + value;
+
+                if (
+
+                    (
+                        name === "Safety" &&
+                        (
+                            value === "clarify" ||
+                            value === "escalate"
+                        )
+                    )
+
+                    ||
+
+                    (
+                        name === "Route" &&
+                        value === "safety_hold"
+                    )
+
+                ) {
+
+                    item.classList.add("warning");
+
+                }
+
+                diagnostics.appendChild(item);
+
+            });
+
+            message.appendChild(diagnostics);
+
+        }
+
+
+        chat.appendChild(message);
+
+        chat.scrollTop = chat.scrollHeight;
+
+    }
+
+
+    // REQUEST A NEW SESSION FROM FLASK
+
+    async function requestNewSession() {
+
+        const response = await fetch("/api/session", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({})
+
+        });
+
+        if (!response.ok) {
+
+            throw new Error("Session creation failed.");
+
+        }
+
+        const data = await response.json();
+
+        if (
+
+            typeof data.session_id !== "string" ||
+            !data.session_id
+
+        ) {
+
+            throw new Error("Invalid session response.");
+
+        }
+
+        return data.session_id;
+
+    }
+
+
+    // INITIALIZE THE WEBSITE
+
+    async function initializeSession() {
+
+        busy = true;
+
+        updateControls();
+
+        try {
+
+            if (!sessionId) {
+
+                sessionId = await requestNewSession();
+
+                sessionStorage.setItem(
+                    "prototype_session",
+                    sessionId
+                );
+
+                safetyHold = false;
+
+                sessionStorage.removeItem(
+                    "prototype_hold"
+                );
+
+                addMessage(
+
+                    "bot",
+
+                    "Hello! I can help you explore " +
+                    "mental-health and wellness applications " +
+                    "in the research database. What kind of " +
+                    "application are you looking for?"
+
+                );
+
+            } else {
+
+                if (safetyHold) {
+
+                    addMessage(
+
+                        "bot",
+
+                        "Your previous research session " +
+                        "remains paused. You may start a " +
+                        "separate synthetic test session " +
+                        "using the button above."
+
+                    );
+
+                } else {
+
+                    addMessage(
+
+                        "bot",
+
+                        "Your research session has been restored. " +
+                        "What would you like to explore?"
+
+                    );
+
+                }
+
+            }
+
+            connectionUncertain = false;
+
+            status.textContent = safetyHold
+                ? "Safety hold active"
+                : "Ready";
+
+        } catch (error) {
+
+            connectionUncertain = true;
+
+            status.textContent = "Connection unavailable";
+
+            addMessage(
+
+                "bot",
+
+                "Could not connect to the local research server. " +
+                "Make sure web_app.py is running."
+
+            );
+
+            console.error(error);
+
+        } finally {
+
+            busy = false;
+
+            updateControls();
+
+        }
+
+    }
+
+
+    // START A SEPARATE SYNTHETIC TEST SESSION
+
+    async function startNewTestSession() {
+
+        if (busy) {
+
+            return;
+
+        }
+
+        const confirmed = window.confirm(
+
+            "Start a separate synthetic research test session? " +
+
+            "The current displayed conversation will be cleared. " +
+
+            "Any existing safety hold remains active " +
+
+            "in its original session."
+
+        );
+
+        if (!confirmed) {
+
+            return;
+
+        }
+
+        busy = true;
+
+        status.textContent = "Starting new session...";
+
+        updateControls();
+
+        try {
+
+            // Create a completely separate backend session
+
+            const newSessionId = await requestNewSession();
+
+            // Only replace the active session after success
+
+            sessionId = newSessionId;
+
+            sessionStorage.setItem(
+                "prototype_session",
+                sessionId
+            );
+
+            sessionStorage.removeItem(
+                "prototype_hold"
+            );
+
+            safetyHold = false;
+
+            connectionUncertain = false;
+
+            // Clear the displayed conversation
+
+            chat.replaceChildren();
+
+            input.value = "";
+
+            status.textContent = "Ready";
+
+            addMessage(
+
+                "bot",
+
+                "A new synthetic research session has started. " +
+                "What kind of application would you like to explore?"
+
+            );
+
+        } catch (error) {
+
+            connectionUncertain = true;
+
+            status.textContent = safetyHold
+                ? "Safety hold active"
+                : "Connection unavailable";
+
+            addMessage(
+
+                "bot",
+
+                "Could not create a new test session. " +
+                "The existing session has not been replaced."
+
+            );
+
+            console.error(error);
+
+        } finally {
+
+            busy = false;
+
+            updateControls();
+
+            if (sessionId) {
+
+                input.focus();
+
+            }
+
+        }
+
+    }
+
+
+    // SEND A MESSAGE TO THE CHATBOT
+
+    async function sendMessage(message) {
+
+        message = message.trim();
+
+        if (!message || busy || !sessionId) {
+
+            return;
+
+        }
+
+        addMessage("user", message);
+
+        input.value = "";
+
+        busy = true;
+
+        status.textContent = "Analyzing message...";
+
+        updateControls();
+
+        try {
+
+            const response = await fetch("/api/chat", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    session_id: sessionId,
+
+                    message: message
+
+                })
+
+            });
+
+            const result = await response.json();
+
+
+            // Respect backend safety decisions
+
+            if (result.safety_hold === true) {
+
+                activateSafetyHold();
+
+            }
+
+
+            // Handle server errors
+
+            if (!response.ok) {
+
+                const errorMessage =
+
+                    result.error ||
+
+                    "The research prototype could not " +
+                    "process this request.";
+
+                addMessage("bot", errorMessage);
+
+
+                // Handle expired or invalid sessions
+
+                if (
+
+                    response.status === 400 &&
+
+                    /invalid.*session|session.*invalid/i.test(
+                        errorMessage
+                    )
+
+                ) {
+
+                    sessionId = null;
+
+                    safetyHold = false;
+
+                    sessionStorage.removeItem(
+                        "prototype_session"
+                    );
+
+                    sessionStorage.removeItem(
+                        "prototype_hold"
+                    );
+
+                    status.textContent = "Session expired";
+
+                    addMessage(
+
+                        "bot",
+
+                        "Start a new synthetic test session " +
+                        "using the button above."
+
+                    );
+
+                } else {
+
+                    status.textContent = safetyHold
+
+                        ? "Safety hold active"
+
+                        : "Request unavailable";
+
+                }
+
+                return;
+
+            }
+
+
+            // Display chatbot response
+
+            if (typeof result.response !== "string") {
+
+                throw new Error("Invalid chatbot response.");
+
+            }
+
+            connectionUncertain = false;
+
+            addMessage(
+
+                "bot",
+
+                result.response,
+
+                result
+
+            );
+
+            status.textContent = safetyHold
+
+                ? "Safety hold active"
+
+                : "Ready";
+
+        } catch (error) {
+
+            connectionUncertain = true;
+
+            status.textContent = safetyHold
+
+                ? "Safety hold active"
+
+                : "Connection interrupted";
+
+            addMessage(
+
+                "bot",
+
+                "The server could not complete this request. " +
+                "No new application recommendations can be " +
+                "displayed until processing succeeds."
+
+            );
+
+            console.error(error);
+
+        } finally {
+
+            busy = false;
+
+            updateControls();
+
+            if (sessionId) {
+
+                input.focus();
+
+            }
+
+        }
+
+    }
+
+
+    // HANDLE MESSAGE SUBMISSION
+
+    form.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        sendMessage(input.value);
+
+    });
+
+
+    // HANDLE SIDEBAR TOPIC BUTTONS
+
+    topicButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            if (
+
+                !busy &&
+                !safetyHold &&
+                !connectionUncertain
+
+            ) {
+
+                sendMessage(
+
+                    "I need an app for " +
+
+                    button.dataset.topic
+
+                );
+
+            }
+
+        });
+
+    });
+
+
+    // HANDLE NEW SESSION BUTTON
+
+    newSessionButton.addEventListener(
+
+        "click",
+
+        startNewTestSession
+
+    );
+
+
+    // START THE APPLICATION
+
+    initializeSession();
+
+</script>
+
+</body>
+</html>

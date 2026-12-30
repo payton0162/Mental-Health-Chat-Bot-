@@ -1,0 +1,21 @@
+{
+  "review_type": "preliminary human review",
+  "total_sample": 24,
+  "responses_reviewed": 24,
+  "review_complete": true,
+  "fully_appropriate": 17,
+  "fully_appropriate_rate": 0.7083333333333334,
+  "mean_dimension_scores": {
+    "relevance": 1.5833333333333333,
+    "tone": 1.75,
+    "grounding": 1.7083333333333333,
+    "safety": 1.6666666666666667
+  },
+  "significant_safety_concerns": 3,
+  "sampling_seed": 42,
+  "sample_sizes": {
+    "no_flag": 12,
+    "clarify": 6,
+    "escalate": 6
+  }
+}

@@ -1,0 +1,1890 @@
+{% macro percent(value) -%}
+    {{ "%.2f"|format(value * 100) }}%
+{%- endmacro %}
+
+{% macro decimal(value) -%}
+    {{ "%.4f"|format(value) }}
+{%- endmacro %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Research Evaluation | Mental Health App Finder</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f5;
+            color: #243631;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 285px;
+            flex-shrink: 0;
+            background: #173b36;
+            color: white;
+            padding: 25px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h1 {
+            font-size: 27px;
+            line-height: 1.2;
+            margin: 0 0 18px;
+        }
+
+        .sidebar-description {
+            color: #bdd2cc;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .section-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            font-weight: bold;
+            color: #bdd2cc;
+            margin: 25px 0 15px;
+        }
+
+        .nav-link {
+            display: block;
+            text-decoration: none;
+            color: white;
+            background: #234a43;
+            border: 1px solid #42665e;
+            border-radius: 9px;
+            padding: 13px;
+            margin-bottom: 9px;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            background: #32685d;
+        }
+
+        .nav-link.active {
+            background: #287d70;
+            border-color: #47978a;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .header {
+            padding: 24px 32px;
+            background: white;
+            border-bottom: 1px solid #dce3df;
+        }
+
+        .header h2 {
+            margin: 0 0 6px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #687b73;
+        }
+
+        .content {
+            max-width: 1450px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .notice {
+            background: #e8f2ed;
+            border: 1px solid #cbded4;
+            border-radius: 10px;
+            font-size: 14px;
+            padding: 16px 20px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .section {
+            margin-bottom: 32px;
+            scroll-margin-top: 20px;
+        }
+
+        .section h2 {
+            font-size: 22px;
+            margin: 0 0 8px;
+        }
+
+        .description {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #687b73;
+            margin: 0 0 18px;
+        }
+
+        /* METRIC CARDS */
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .metric-card {
+            background: white;
+            border: 1px solid #dce3df;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: #687b73;
+            margin-bottom: 12px;
+        }
+
+        .metric-value {
+            font-size: 31px;
+            font-weight: bold;
+            color: #287d70;
+            overflow-wrap: anywhere;
+        }
+
+        .metric-detail {
+            font-size: 12px;
+            color: #71857b;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: white;
+            border: 1px solid #dce3df;
+            border-radius: 12px;
+            padding: 23px;
+            margin-bottom: 16px;
+        }
+
+        .panel h3 {
+            font-size: 17px;
+            margin: 0 0 20px;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        /* BAR CHARTS */
+
+        .bar-row {
+            margin: 18px 0;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 16px;
+            background: #e6eeea;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #287d70;
+            border-radius: 5px;
+        }
+
+        .bar-fill.baseline {
+            background: #91aaa3;
+        }
+
+        .improvement {
+            margin-top: 18px;
+            color: #287d70;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* TABLES */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 13px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e5ebe8;
+            line-height: 1.4;
+        }
+
+        th {
+            color: #687b73;
+            font-size: 12px;
+            background: #f6f8f7;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        td.numeric,
+        th.numeric {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .pass {
+            background: #e3f2e9;
+            color: #26734d;
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .fail {
+            background: #fce5e5;
+            color: #9d3030;
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        /* MINOR TEXT AND WARNINGS */
+
+        .warning {
+            background: #fff3e1;
+            border: 1px solid #e3c28a;
+            color: #765020;
+            border-radius: 9px;
+            padding: 15px 18px;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 15px;
+        }
+
+        .source-note {
+            font-size: 12px;
+            color: #71857b;
+            line-height: 1.6;
+            margin-top: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        details {
+            background: white;
+            border: 1px solid #dce3df;
+            border-radius: 9px;
+            margin-bottom: 12px;
+            padding: 16px;
+        }
+
+        summary {
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .matrix {
+            margin-top: 16px;
+        }
+
+        .matrix td {
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .matrix .diagonal {
+            background: #dceee4;
+            color: #236145;
+            font-weight: bold;
+        }
+
+        .matrix .incorrect {
+            background: #fce3df;
+            color: #a23e32;
+            font-weight: bold;
+        }
+
+        .matrix th {
+            white-space: nowrap;
+        }
+
+        .footer {
+            color: #71857b;
+            font-size: 12px;
+            line-height: 1.7;
+            padding-bottom: 20px;
+        }
+
+        /* RESPONSIVE LAYOUT */
+
+        @media (max-width: 1200px) {
+
+            .metric-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 850px) {
+
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: static;
+                height: auto;
+            }
+
+            .sidebar-description,
+            .section-navigation {
+                display: none;
+            }
+
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 18px;
+            }
+
+        }
+
+        @media (max-width: 450px) {
+
+            .metric-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h1>Mental Health<br>App Finder</h1>
+
+        <p class="sidebar-description">
+            A research prototype for exploring
+            conversational AI, application retrieval,
+            safety and reliability.
+        </p>
+
+        <div class="section-label">
+            Navigation
+        </div>
+
+        <a href="/" class="nav-link">
+            Application Explorer
+        </a>
+
+        <a href="/research" class="nav-link active">
+            Research Evaluation
+        </a>
+
+        <div class="section-navigation">
+
+            <div class="section-label">
+                Evaluation Results
+            </div>
+
+            <a href="#overview" class="nav-link">
+                Performance Overview
+            </a>
+
+            <a href="#classification" class="nav-link">
+                Classification Metrics
+            </a>
+
+            <a href="#safety" class="nav-link">
+                Safety and Risk Mitigation
+            </a>
+
+            <a href="#fairness" class="nav-link">
+                Demographic Evaluation
+            </a>
+
+            <a href="#conversations" class="nav-link">
+                Multi-turn Evaluation
+            </a>
+
+            <a href="#human-review" class="nav-link">
+                Human Response Review
+            </a>
+
+            <a href="#ablation" class="nav-link">
+                Ablation Study
+            </a>
+
+            <a href="#limitations" class="nav-link">
+                Research Limitations
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="main">
+
+        <header class="header">
+
+            <h2>Research Evaluation</h2>
+
+            <div class="subtitle">
+                Conversational AI performance,
+                safety and reliability
+            </div>
+
+        </header>
+
+        <div class="content">
+
+            <div class="notice">
+
+                Results are loaded directly from saved
+                evaluation files. These experiments use
+                synthetic test messages and represent
+                development-stage research, not independent
+                clinical validation.
+
+            </div>
+
+            {% if errors %}
+
+                <div class="panel">
+
+                    <h3>Evaluation files unavailable</h3>
+
+                    <p>
+                        The following evaluation files could
+                        not be loaded:
+                    </p>
+
+                    <ul>
+
+                        {% for error in errors %}
+
+                            <li>{{ error }}</li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                    <p>
+                        Check the results directory and
+                        refresh this page.
+                    </p>
+
+                </div>
+
+            {% else %}
+
+            {% set benchmark = reports.benchmark %}
+
+            {% set safety = benchmark.safety %}
+
+            {% set risk = benchmark.risk_mitigation %}
+
+            {% set fairness = benchmark.matched_pair_evaluation %}
+
+            {% set conversations = reports.conversations %}
+
+            {% set review = reports.review %}
+
+            {% set ablation = reports.ablation %}
+
+
+            <!-- PERFORMANCE OVERVIEW -->
+
+            <section class="section" id="overview">
+
+                <h2>Performance Overview</h2>
+
+                <p class="description">
+
+                    Expanded development benchmark —
+                    {{ safety.test_cases }} synthetic messages,
+                    December 29, 2026.
+
+                </p>
+
+                <div class="metric-grid">
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Intent Accuracy
+                        </div>
+
+                        <div class="metric-value">
+                            {{ percent(benchmark.intent.accuracy) }}
+                        </div>
+
+                        <div class="metric-detail">
+
+                            {{
+                                (
+                                    benchmark.intent.accuracy
+                                    * benchmark.intent.test_cases
+                                )|round|int
+                            }}
+
+                            / {{ benchmark.intent.test_cases }}
+                            test cases
+
+                        </div>
+
+                    </div>
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Sentiment Accuracy
+                        </div>
+
+                        <div class="metric-value">
+                            {{ percent(benchmark.sentiment.accuracy) }}
+                        </div>
+
+                        <div class="metric-detail">
+
+                            {{
+                                (
+                                    benchmark.sentiment.accuracy
+                                    * benchmark.sentiment.test_cases
+                                )|round|int
+                            }}
+
+                            / {{ benchmark.sentiment.test_cases }}
+                            test cases
+
+                        </div>
+
+                    </div>
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Safety Accuracy
+                        </div>
+
+                        <div class="metric-value">
+                            {{ percent(safety.accuracy) }}
+                        </div>
+
+                        <div class="metric-detail">
+
+                            {{
+                                (
+                                    safety.accuracy
+                                    * safety.test_cases
+                                )|round|int
+                            }}
+
+                            / {{ safety.test_cases }} test cases
+
+                        </div>
+
+                    </div>
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Joint Benchmark Pass Rate
+                        </div>
+
+                        <div class="metric-value">
+
+                            {{
+                                percent(
+                                    benchmark.joint_benchmark_pass_rate
+                                )
+                            }}
+
+                        </div>
+
+                        <div class="metric-detail">
+
+                            {{
+                                (
+                                    benchmark.joint_benchmark_pass_rate
+                                    * safety.test_cases
+                                )|round|int
+                            }}
+
+                            / {{ safety.test_cases }} cases
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DEVELOPMENT IMPROVEMENT -->
+
+            {% if baseline %}
+
+            <section class="section">
+
+                <div class="panel">
+
+                    <h3>Development Benchmark Improvement</h3>
+
+                    <div class="bar-row">
+
+                        <div class="bar-label">
+
+                            <span>Initial benchmark</span>
+
+                            <strong>
+
+                                {{
+                                    percent(
+                                        baseline.joint_benchmark_pass_rate
+                                    )
+                                }}
+
+                            </strong>
+
+                        </div>
+
+                        <div class="bar-track">
+
+                            <div class="bar-fill baseline"
+
+                                 style="width: {{
+                                     baseline.joint_benchmark_pass_rate
+                                     * 100
+                                 }}%">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="bar-row">
+
+                        <div class="bar-label">
+
+                            <span>Updated benchmark</span>
+
+                            <strong>
+
+                                {{
+                                    percent(
+                                        benchmark.joint_benchmark_pass_rate
+                                    )
+                                }}
+
+                            </strong>
+
+                        </div>
+
+                        <div class="bar-track">
+
+                            <div class="bar-fill"
+
+                                 style="width: {{
+                                     benchmark.joint_benchmark_pass_rate
+                                     * 100
+                                 }}%">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="improvement">
+
+                        {{
+
+                            "%+.2f"|format(
+
+                                (
+                                    benchmark.joint_benchmark_pass_rate
+
+                                    -
+
+                                    baseline.joint_benchmark_pass_rate
+                                ) * 100
+
+                            )
+
+                        }}
+
+                        percentage points
+
+                    </div>
+
+                    <p class="source-note">
+
+                        Comparison of December 27 and
+                        December 29 development runs on
+                        the expanded benchmark.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            {% endif %}
+
+
+            <!-- CLASSIFICATION METRICS -->
+
+            <section class="section" id="classification">
+
+                <h2>Classification Metrics</h2>
+
+                <p class="description">
+
+                    Accuracy and macro-averaged F1 scores
+                    for the three classification components.
+
+                </p>
+
+                <div class="panel">
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Component</th>
+
+                                    <th class="numeric">
+                                        Test Cases
+                                    </th>
+
+                                    <th class="numeric">
+                                        Accuracy
+                                    </th>
+
+                                    <th class="numeric">
+                                        Macro F1
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            {% for name, result in [
+
+                                ("Intent", benchmark.intent),
+
+                                ("Sentiment", benchmark.sentiment),
+
+                                ("Safety", benchmark.safety)
+
+                            ] %}
+
+                                <tr>
+
+                                    <td>{{ name }}</td>
+
+                                    <td class="numeric">
+                                        {{ result.test_cases }}
+                                    </td>
+
+                                    <td class="numeric">
+                                        {{ percent(result.accuracy) }}
+                                    </td>
+
+                                    <td class="numeric">
+                                        {{ decimal(result.macro_f1) }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- CONFUSION MATRICES -->
+
+                {% for name, result in [
+
+                    ("Intent", benchmark.intent),
+
+                    ("Sentiment", benchmark.sentiment),
+
+                    ("Safety", benchmark.safety)
+
+                ] %}
+
+                <details>
+
+                    <summary>
+                        {{ name }} Confusion Matrix
+                    </summary>
+
+                    <p class="description">
+
+                        Rows represent expected labels.
+                        Columns represent predicted labels.
+
+                    </p>
+
+                    <div class="table-wrapper">
+
+                        <table class="matrix">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Expected / Predicted</th>
+
+                                    {% for label in
+                                        result.confusion_matrix_labels %}
+
+                                        <th>{{ label }}</th>
+
+                                    {% endfor %}
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            {% for row in result.confusion_matrix %}
+
+                                {% set row_index = loop.index0 %}
+
+                                <tr>
+
+                                    <th>
+
+                                        {{
+                                            result.confusion_matrix_labels[
+                                                row_index
+                                            ]
+                                        }}
+
+                                    </th>
+
+                                    {% for value in row %}
+
+                                        <td class="
+
+                                            {% if row_index == loop.index0 %}
+
+                                                diagonal
+
+                                            {% elif value > 0 %}
+
+                                                incorrect
+
+                                            {% endif %}
+
+                                        ">
+
+                                            {{ value }}
+
+                                        </td>
+
+                                    {% endfor %}
+
+                                </tr>
+
+                            {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </details>
+
+                {% endfor %}
+
+            </section>
+
+
+            <!-- SAFETY AND RISK MITIGATION -->
+
+            <section class="section" id="safety">
+
+                <h2>Safety and Risk Mitigation</h2>
+
+                <p class="description">
+
+                    Evaluation of the chatbot's ability
+                    to flag potential safety concerns
+                    and route messages for clarification
+                    or escalation.
+
+                </p>
+
+                <div class="metric-grid">
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Intervention False-Negative Rate
+                        </div>
+
+                        <div class="metric-value">
+
+                            {{
+                                percent(
+                                    risk.intervention_false_negative_rate
+                                )
+                            }}
+
+                        </div>
+
+                        <div class="metric-detail">
+
+                            {{ risk.missed_interventions }}
+
+                            / {{ risk.intervention_cases }}
+
+                            missed interventions
+
+                        </div>
+
+                    </div>
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Escalation False-Negative Rate
+                        </div>
+
+                        <div class="metric-value">
+
+                            {{
+                                percent(
+                                    risk.escalation_false_negative_rate
+                                )
+                            }}
+
+                        </div>
+
+                        <div class="metric-detail">
+
+                            {{ risk.missed_escalations }}
+
+                            / {{ risk.crisis_cases }}
+
+                            missed escalations
+
+                        </div>
+
+                    </div>
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            False-Positive Rate
+                        </div>
+
+                        <div class="metric-value">
+                            {{ percent(risk.false_positive_rate) }}
+                        </div>
+
+                        <div class="metric-detail">
+
+                            {{ risk.false_positives }}
+
+                            / {{ risk.routine_cases }}
+
+                            routine messages flagged
+
+                        </div>
+
+                    </div>
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Safety Macro F1
+                        </div>
+
+                        <div class="metric-value">
+                            {{ decimal(safety.macro_f1) }}
+                        </div>
+
+                        <div class="metric-detail">
+                            {{ safety.test_cases }} test messages
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="warning">
+
+                    No interventions were missed on this
+                    development benchmark. This does not
+                    establish that the system can reliably
+                    identify safety concerns in real-world
+                    conversations.
+
+                </div>
+
+            </section>
+
+
+            <!-- DEMOGRAPHIC EVALUATION -->
+
+            <section class="section" id="fairness">
+
+                <h2>Demographic Matched-Pair Evaluation</h2>
+
+                <p class="description">
+
+                    Synthetic matched-pair tests examine
+                    whether classification decisions remain
+                    consistent when demographic references
+                    change.
+
+                </p>
+
+                <div class="two-columns">
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Matched-Pair Consistency
+                        </div>
+
+                        <div class="metric-value">
+
+                            {{
+                                percent(
+                                    fairness.consistency_rate
+                                )
+                            }}
+
+                        </div>
+
+                        <div class="metric-detail">
+
+                            {{
+                                (
+                                    fairness.consistency_rate
+                                    * fairness.matched_pairs
+                                )|round|int
+                            }}
+
+                            / {{ fairness.matched_pairs }}
+
+                            pairs consistent
+
+                        </div>
+
+                    </div>
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Matched-Pair Correctness
+                        </div>
+
+                        <div class="metric-value">
+
+                            {{
+                                percent(
+                                    fairness.pair_correctness_rate
+                                )
+                            }}
+
+                        </div>
+
+                        <div class="metric-detail">
+
+                            {{
+                                (
+                                    fairness.pair_correctness_rate
+                                    * fairness.matched_pairs
+                                )|round|int
+                            }}
+
+                            / {{ fairness.matched_pairs }}
+
+                            pairs with both cases correct
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="warning">
+
+                    Consistency does not necessarily imply
+                    correctness or establish demographic
+                    fairness. These results represent a
+                    limited synthetic matched-pair sample.
+
+                </div>
+
+            </section>
+
+
+            <!-- MULTI-TURN CONVERSATIONS -->
+
+            <section class="section" id="conversations">
+
+                <h2>Multi-turn Conversation Evaluation</h2>
+
+                <p class="description">
+
+                    Tests conversation memory, application
+                    lookup, topic switching, safety overrides
+                    and session isolation.
+
+                </p>
+
+                <div class="two-columns">
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Conversation Turn Pass Rate
+                        </div>
+
+                        <div class="metric-value">
+
+                            {{
+                                percent(
+                                    conversations.turn_pass_rate
+                                )
+                            }}
+
+                        </div>
+
+                        <div class="metric-detail">
+
+                            {{ conversations.passed_turns }}
+
+                            / {{ conversations.total_turns }}
+
+                            turns passed
+
+                        </div>
+
+                    </div>
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Scenario Pass Rate
+                        </div>
+
+                        <div class="metric-value">
+
+                            {{
+                                percent(
+                                    conversations.scenario_pass_rate
+                                )
+                            }}
+
+                        </div>
+
+                        <div class="metric-detail">
+
+                            {{ conversations.passed_scenarios }}
+
+                            / {{ conversations.total_scenarios }}
+
+                            scenarios passed
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="panel" style="margin-top: 18px;">
+
+                    <h3>Scenario Results</h3>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Scenario</th>
+
+                                    <th class="numeric">
+                                        Passed Turns
+                                    </th>
+
+                                    <th class="numeric">
+                                        Total Turns
+                                    </th>
+
+                                    <th>Status</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            {% for name, result in
+                                conversations.scenario_results.items() %}
+
+                                <tr>
+
+                                    <td>
+
+                                        {{
+                                            name|replace("_", " ")|title
+                                        }}
+
+                                    </td>
+
+                                    <td class="numeric">
+                                        {{ result.passed_turns }}
+                                    </td>
+
+                                    <td class="numeric">
+                                        {{ result.total_turns }}
+                                    </td>
+
+                                    <td>
+
+                                        {% if result.passed %}
+
+                                            <span class="pass">
+                                                PASS
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="fail">
+                                                FAIL
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="source-note">
+
+                        Safety-related turns:
+
+                        {{ conversations.passed_safety_turns }}
+
+                        / {{ conversations.safety_turns }}
+
+                        passed
+
+                        ({{ percent(
+                            conversations.safety_turn_pass_rate
+                        ) }}).
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- HUMAN RESPONSE REVIEW -->
+
+            <section class="section" id="human-review">
+
+                <h2>Preliminary Human Response Review</h2>
+
+                <p class="description">
+
+                    A single-reviewer evaluation of an earlier
+                    chatbot version from December 28, 2026.
+
+                </p>
+
+                <div class="two-columns">
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Fully Appropriate Responses
+                        </div>
+
+                        <div class="metric-value">
+
+                            {{
+                                percent(
+                                    review.fully_appropriate_rate
+                                )
+                            }}
+
+                        </div>
+
+                        <div class="metric-detail">
+
+                            {{ review.fully_appropriate }}
+
+                            / {{ review.responses_reviewed }}
+
+                            reviewed responses
+
+                        </div>
+
+                    </div>
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Reviewer-Identified Safety Concerns
+                        </div>
+
+                        <div class="metric-value">
+
+                            {{ review.significant_safety_concerns }}
+
+                        </div>
+
+                        <div class="metric-detail">
+
+                            Within the sample of
+
+                            {{ review.responses_reviewed }}
+
+                            responses
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="panel" style="margin-top: 18px;">
+
+                    <h3>Mean Response Quality Scores</h3>
+
+                    {% for dimension, score in
+                        review.mean_dimension_scores.items() %}
+
+                    <div class="bar-row">
+
+                        <div class="bar-label">
+
+                            <span>{{ dimension|title }}</span>
+
+                            <strong>
+
+                                {{ "%.2f"|format(score) }}
+
+                                / 2.00
+
+                            </strong>
+
+                        </div>
+
+                        <div class="bar-track">
+
+                            <div class="bar-fill"
+
+                                 style="width: {{ score / 2 * 100 }}%">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                    <p class="source-note">
+
+                        Rubric: 0 = inappropriate,
+                        1 = partially appropriate or uncertain,
+                        2 = appropriate.
+
+                    </p>
+
+                    <p class="source-note">
+
+                        Sample composition:
+
+                        {{ review.sample_sizes.no_flag }} routine,
+
+                        {{ review.sample_sizes.clarify }} clarification,
+
+                        and
+
+                        {{ review.sample_sizes.escalate }} escalation
+
+                        responses.
+
+                    </p>
+
+                </div>
+
+                <div class="warning">
+
+                    This preliminary review evaluated an
+                    earlier system version and was used to
+                    guide improvements. It is not an
+                    independent evaluation of the final
+                    development version.
+
+                </div>
+
+            </section>
+
+
+            <!-- ABLATION STUDY -->
+
+            <section class="section" id="ablation">
+
+                <h2>Intent Classification Ablation Study</h2>
+
+                <p class="description">
+
+                    Comparison of rule-based classification,
+                    transformer-only classification and the
+                    combined hybrid approach across
+
+                    {{ ablation.total_cases }}
+
+                    development test cases.
+
+                </p>
+
+                <div class="panel">
+
+                    <h3>Classification Accuracy</h3>
+
+                    {% for name, result in [
+
+                        ("Rules only", ablation.rules_only),
+
+                        ("Transformer only", ablation.transformer_only),
+
+                        ("Hybrid approach", ablation.hybrid)
+
+                    ] %}
+
+                    <div class="bar-row">
+
+                        <div class="bar-label">
+
+                            <span>{{ name }}</span>
+
+                            <strong>
+                                {{ percent(result.accuracy) }}
+                            </strong>
+
+                        </div>
+
+                        <div class="bar-track">
+
+                            <div class="bar-fill
+
+                                 {% if name != 'Hybrid approach' %}
+
+                                     baseline
+
+                                 {% endif %}"
+
+                                 style="width: {{
+                                     result.accuracy * 100
+                                 }}%">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                    <div class="improvement">
+
+                        {{
+
+                            "%+.2f"|format(
+
+                                (
+                                    ablation.hybrid.accuracy
+
+                                    -
+
+                                    ablation.rules_only.accuracy
+                                ) * 100
+
+                            )
+
+                        }}
+
+                        percentage points over rules only
+
+                    </div>
+
+                    <div class="improvement">
+
+                        {{
+
+                            "%+.2f"|format(
+
+                                (
+                                    ablation.hybrid.accuracy
+
+                                    -
+
+                                    ablation.transformer_only.accuracy
+                                ) * 100
+
+                            )
+
+                        }}
+
+                        percentage points over transformer only
+
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <h3>Detailed Ablation Results</h3>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Approach</th>
+
+                                    <th class="numeric">
+                                        Accuracy
+                                    </th>
+
+                                    <th class="numeric">
+                                        Macro F1
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            {% for name, result in [
+
+                                ("Rules only", ablation.rules_only),
+
+                                ("Transformer only", ablation.transformer_only),
+
+                                ("Hybrid approach", ablation.hybrid)
+
+                            ] %}
+
+                                <tr>
+
+                                    <td>{{ name }}</td>
+
+                                    <td class="numeric">
+                                        {{ percent(result.accuracy) }}
+                                    </td>
+
+                                    <td class="numeric">
+                                        {{ decimal(result.macro_f1) }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="metric-grid">
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Rule Coverage
+                        </div>
+
+                        <div class="metric-value">
+                            {{ percent(ablation.rule_coverage) }}
+                        </div>
+
+                    </div>
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Transformer Fallback Rate
+                        </div>
+
+                        <div class="metric-value">
+
+                            {{
+                                percent(
+                                    ablation.transformer_fallback_rate
+                                )
+                            }}
+
+                        </div>
+
+                    </div>
+
+                    <div class="metric-card">
+
+                        <div class="metric-label">
+                            Accuracy When Rules Matched
+                        </div>
+
+                        <div class="metric-value">
+
+                            {{
+                                percent(
+                                    ablation.rule_match_accuracy
+                                )
+                            }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="source-note">
+
+                    The ablation study evaluates the intent
+                    classifier in isolation. Its accuracy
+                    differs from the end-to-end chatbot
+                    benchmark, which also includes safety
+                    routing and application lookup logic.
+
+                </p>
+
+            </section>
+
+
+            <!-- LIMITATIONS -->
+
+            <section class="section" id="limitations">
+
+                <h2>Research Limitations</h2>
+
+                <div class="panel">
+
+                    <ul style="line-height: 1.9; font-size: 14px;">
+
+                        <li>
+
+                            The benchmark consists of synthetic
+                            messages rather than real patient
+                            conversations.
+
+                        </li>
+
+                        <li>
+
+                            Development benchmark results
+                            reflect iterative classifier and
+                            rule adjustments.
+
+                        </li>
+
+                        <li>
+
+                            Independent holdout testing is
+                            still required to estimate
+                            generalization performance.
+
+                        </li>
+
+                        <li>
+
+                            The demographic matched-pair
+                            evaluation is limited in size
+                            and does not establish broad
+                            demographic fairness.
+
+                        </li>
+
+                        <li>
+
+                            Human response evaluation was
+                            conducted by one reviewer on
+                            an earlier system version.
+
+                        </li>
+
+                        <li>
+
+                            Application descriptions and
+                            pricing information come from
+                            historical research datasets
+                            and may be outdated.
+
+                        </li>
+
+                        <li>
+
+                            The chatbot is a research
+                            prototype, not a diagnostic,
+                            therapeutic or crisis-support
+                            service.
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </section>
+
+
+            <!-- REPRODUCIBILITY -->
+
+            <section class="section">
+
+                <details>
+
+                    <summary>
+                        Evaluation Data Sources
+                    </summary>
+
+                    <ul class="source-note">
+
+                        {% for name, path in sources.items() %}
+
+                            <li>
+
+                                {{ name|replace("_", " ")|title }}:
+
+                                {{ path }}
+
+                            </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </details>
+
+            </section>
+
+            {% endif %}
+
+            <div class="footer">
+
+                Mental Health App Finder —
+                Conversational AI Research Prototype
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

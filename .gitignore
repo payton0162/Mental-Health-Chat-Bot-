@@ -1,0 +1,39 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# PyCharm settings
+.idea/
+
+# macOS system files
+.DS_Store
+
+# Generated databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Generated evaluation results
+results/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Model cache
+.cache/
+
+# Log files
+*.log
+
+# Test and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
