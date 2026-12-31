@@ -276,6 +276,32 @@ Displays saved evaluation results, including:
 The dashboard loads its metrics directly from saved
 JSON evaluation reports.
 
+## Application Demonstration
+
+### Application Explorer
+
+The conversational interface supports database-grounded
+application discovery, sentiment analysis, intent classification,
+and context-aware follow-up questions.
+
+![Application Explorer](screenshots/application-explorer.png)
+
+### Safety Intervention
+
+Safety screening prioritizes potential safety concerns
+over application recommendations and activates a session-based
+safety hold when necessary.
+
+![Safety Intervention](screenshots/safety-intervention.png)
+
+### Research Evaluation Dashboard
+
+The research dashboard displays saved classification metrics,
+safety performance, benchmark improvements, demographic
+matched-pair evaluations, and ablation study results.
+
+![Research Evaluation Dashboard](screenshots/research-dashboard.png)
+
 ## Installation
 
 ### 1. Clone the repository
